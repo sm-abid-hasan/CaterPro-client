@@ -3,7 +3,7 @@ import { Star, Quote } from "lucide-react";
 import { useApi } from "@/lib/useApi";
 import { Avatar } from "@/components/layout/Navbar";
 
-// Shows real customer reviews. If there are none yet, the section is hidden.
+
 export default function Testimonials() {
   const { data } = useApi("/reviews/public?limit=6");
   if (!data?.length) return null;

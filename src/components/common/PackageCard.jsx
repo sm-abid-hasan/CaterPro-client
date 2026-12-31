@@ -3,7 +3,7 @@ import { Users, ArrowRight } from "lucide-react";
 import SafeImage from "./SafeImage";
 import { formatCurrency } from "@/lib/utils";
 
-// Same size for every card: fixed image height + flex column.
+
 export default function PackageCard({ pkg, href }) {
   return (
     <article className="card group flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift">

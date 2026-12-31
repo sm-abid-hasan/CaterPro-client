@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { ImagePlus, Loader2 } from "lucide-react";
 import SafeImage from "./SafeImage";
 
-// Paste an image URL, or upload a file (needs NEXT_PUBLIC_IMGBB_API_KEY in .env.local).
+
 export default function ImageInput({ label, value, onChange, error, required = false }) {
   const [uploading, setUploading] = useState(false);
   const imgbbKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;

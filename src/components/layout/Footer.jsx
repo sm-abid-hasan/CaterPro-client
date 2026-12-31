@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import Logo from "@/components/common/Logo";
 
-// The new X logo (not the old Twitter bird)
+
 function XLogo({ className = "h-5 w-5" }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -17,7 +17,7 @@ function XLogo({ className = "h-5 w-5" }) {
 export default function Footer() {
   const [email, setEmail] = useState("");
 
-  // Newsletter is UI only (as required): we just show a message.
+
   function subscribe(e) {
     e.preventDefault();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast.error("Please enter a valid email address.");

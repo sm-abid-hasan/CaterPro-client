@@ -12,7 +12,7 @@ import Pagination from "@/components/common/Pagination";
 
 const PAGE_SIZE = 9;
 
-// Search, filter, sort and pagination all happen on the backend (MongoDB query).
+
 export default function PackagesBrowser() {
   const searchParams = useSearchParams();
   const [search, setSearch] = useState("");
@@ -26,7 +26,7 @@ export default function PackagesBrowser() {
 
   const categories = useApi("/categories");
 
-  // Wait until the user stops typing before calling the API.
+
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 400);
     return () => clearTimeout(timer);
@@ -36,7 +36,7 @@ export default function PackagesBrowser() {
     return () => clearTimeout(timer);
   }, [minPrice, maxPrice]);
 
-  // Any filter change goes back to page 1.
+
   useEffect(() => {
     setPage(1);
   }, [debouncedSearch, category, debouncedPrice, sort]);

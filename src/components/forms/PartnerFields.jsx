@@ -1,7 +1,6 @@
 "use client";
 
-// The business questions shown to people who want to become a Catering Manager.
-// Used on the Register page and on the "Become a Partner" dashboard page.
+
 export const emptyPartnerForm = { businessName: "", businessPhone: "", businessAddress: "", businessDescription: "" };
 
 export function validatePartner(form) {
@@ -12,7 +11,7 @@ export function validatePartner(form) {
   return errors;
 }
 
-// Converts the form into the data our API expects.
+
 export const toApplicationPayload = (form) => ({
   businessName: form.businessName.trim(),
   phone: form.businessPhone.trim(),

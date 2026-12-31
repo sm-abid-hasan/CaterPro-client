@@ -4,7 +4,7 @@ import SafeImage from "@/components/common/SafeImage";
 import { EVENT_FLOW, MENU_CATEGORIES } from "@/lib/constants";
 import { formatCurrency, formatDate, formatDateTime } from "@/lib/utils";
 
-// Progress bar: Confirmed -> Preparation -> In Progress -> Completed
+
 export function ProgressTracker({ status }) {
   if (["Pending", "Rejected", "Cancelled"].includes(status)) {
     const text = { Pending: "Waiting for the caterer to accept your request.", Rejected: "The caterer could not accept this request.", Cancelled: "This booking was cancelled." }[status];
@@ -33,7 +33,7 @@ export function ProgressTracker({ status }) {
   );
 }
 
-// Used by the customer page, manager modal and admin modal.
+
 export default function BookingDetails({ booking, showCustomer = false }) {
   const snap = booking.snapshot;
   const groups = MENU_CATEGORIES.map((cat) => ({ cat, items: (snap.menuItems || []).filter((m) => m.category === cat) })).filter((g) => g.items.length);

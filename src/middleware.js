@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-// Quick check: private pages need a session cookie.
-// (Roles are checked again inside the dashboard and, most importantly, on the API.)
+
 export function middleware(request) {
   const sessionCookie = getSessionCookie(request);
   if (!sessionCookie) {

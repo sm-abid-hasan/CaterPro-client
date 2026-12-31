@@ -15,7 +15,7 @@ const SUGGESTIONS = [
   "What is included in wedding packages?",
 ];
 
-// Turns **bold** text into <strong> without using dangerouslySetInnerHTML.
+
 function renderText(text) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
     part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : <span key={i}>{part}</span>
@@ -34,7 +34,7 @@ export default function ChatWidget() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading, open]);
 
-  // The assistant is for customers browsing the site; hide it on login/register.
+
   if (pathname === "/login" || pathname === "/register") return null;
 
   async function send(text) {

@@ -6,7 +6,7 @@ import SafeImage from "@/components/common/SafeImage";
 
 const HERO_IMAGE = "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=70";
 
-// The hero shows the CaterPro pricing idea as a printed menu card.
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-pine-900 text-white">

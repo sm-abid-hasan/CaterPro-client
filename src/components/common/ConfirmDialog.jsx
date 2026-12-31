@@ -2,7 +2,7 @@
 import { AlertTriangle } from "lucide-react";
 import Modal from "./Modal";
 
-// Used before risky actions: deleting packages, cancelling bookings, ...
+
 export default function ConfirmDialog({ open, title, message, confirmText = "Confirm", danger = false, loading = false, onConfirm, onCancel }) {
   return (
     <Modal open={open} onClose={loading ? () => {} : onCancel} title={title}>

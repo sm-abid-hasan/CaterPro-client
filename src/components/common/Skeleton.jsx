@@ -2,7 +2,7 @@ export function Skeleton({ className = "" }) {
   return <div className={`animate-pulse rounded-lg bg-pine-100/70 ${className}`} />;
 }
 
-// Placeholder grid of package cards while data loads.
+
 export function CardGridSkeleton({ count = 6 }) {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

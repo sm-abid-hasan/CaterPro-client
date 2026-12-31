@@ -17,7 +17,7 @@ const empty = {
   pricePerPerson: "", minGuests: "", additionalInfo: "", isAvailable: true, menuItems: [newItem()],
 };
 
-// Create or edit a package. Menu items are part of the package (no separate menu page).
+
 export default function PackageForm({ packageId, backHref }) {
   const router = useRouter();
   const categories = useApi("/categories");

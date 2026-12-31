@@ -6,7 +6,7 @@ import { authClient, useSession } from "@/lib/auth-client";
 import ImageInput from "@/components/common/ImageInput";
 import { validatePassword } from "@/lib/utils";
 
-// Personal profile + password change. Used by all three dashboards.
+
 export default function ProfileForm() {
   const { data: session } = useSession();
   const user = session?.user;

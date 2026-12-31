@@ -1,4 +1,4 @@
-// Better Auth SERVER configuration (runs only on the server).
+
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { APIError } from "better-auth/api";
@@ -6,7 +6,7 @@ import { jwt } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { MongoClient, ObjectId } from "mongodb";
 
-// Re-use one MongoDB connection while developing (hot reload creates many modules).
+
 const globalForMongo = globalThis;
 const client =
   globalForMongo._caterproMongo ?? new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017");
@@ -36,8 +36,7 @@ export const auth = betterAuth({
 
   user: {
     additionalFields: {
-      // input:false means nobody can send these values from the browser,
-      // so a user can never make themselves a manager or admin.
+    
       role: { type: "string", required: false, defaultValue: "customer", input: false },
       isActive: { type: "boolean", required: false, defaultValue: true, input: false },
       phone: { type: "string", required: false },
@@ -48,7 +47,7 @@ export const auth = betterAuth({
   databaseHooks: {
     session: {
       create: {
-        // Deactivated accounts cannot log in.
+        
         before: async (session) => {
           const id = String(session.userId);
           const ids = ObjectId.isValid(id) ? [id, new ObjectId(id)] : [id];
@@ -63,7 +62,7 @@ export const auth = betterAuth({
   },
 
   plugins: [
-    // Issues signed JWTs; the Express server verifies them with the public keys at /api/auth/jwks
+  
     jwt({
       jwt: {
         issuer: baseURL,
@@ -77,6 +76,6 @@ export const auth = betterAuth({
         }),
       },
     }),
-    nextCookies(), // must be the last plugin
+    nextCookies(),
   ],
 });

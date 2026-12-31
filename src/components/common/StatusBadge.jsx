@@ -25,7 +25,7 @@ export default function StatusBadge({ status, label }) {
   return <span className={`badge ${styles[status] || "bg-gray-100 text-gray-700"}`}>{label || status}</span>;
 }
 
-// Payment label for tables: unpaid + completed booking => "Awaiting Payment"
+
 export function PaymentBadge({ booking }) {
   if (booking.paymentStatus === "Paid") return <StatusBadge status="Paid" />;
   if (booking.status === "Completed") return <StatusBadge status="Awaiting Payment" />;

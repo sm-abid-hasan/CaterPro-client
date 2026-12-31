@@ -2,8 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 
-// Loads data from the API.  const { data, loading, error, reload } = useApi("/packages");
-// Pass null as the path to skip loading.
+
 export function useApi(path) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(Boolean(path));

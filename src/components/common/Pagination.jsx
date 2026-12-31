@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 export default function Pagination({ page, totalPages, onChange }) {
   if (!totalPages || totalPages <= 1) return null;
 
-  // Show a small window of page numbers around the current page.
+
   const pages = [];
   const start = Math.max(1, page - 2);
   const end = Math.min(totalPages, start + 4);

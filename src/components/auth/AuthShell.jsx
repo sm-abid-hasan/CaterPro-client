@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/common/Logo";
 
-// Two-column layout shared by Login and Register.
+
 export default function AuthShell({ title, subtitle, children, footer }) {
   return (
     <main className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">

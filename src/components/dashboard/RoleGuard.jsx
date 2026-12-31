@@ -4,8 +4,6 @@ import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth-client";
 import PageLoader from "@/components/common/PageLoader";
 
-// Shows the page only if the logged-in user has the right role.
-// While the session is loading we show a spinner, so refreshing never kicks you to /login by mistake.
 export default function RoleGuard({ role, children }) {
   const router = useRouter();
   const { data: session, isPending } = useSession();
