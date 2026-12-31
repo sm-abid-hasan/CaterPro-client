@@ -1,4 +1,3 @@
-
 //Corrected
 // "use client";
 // import { Suspense, useState } from "react";
@@ -86,17 +85,11 @@
 // }
 
 
-
-
-
-
-
-
-// Test one
+// test one
 "use client";
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import AuthShell from "@/components/auth/AuthShell";
@@ -105,8 +98,8 @@ import { authClient } from "@/lib/auth-client";
 import { clearTokenCache } from "@/lib/api";
 
 function LoginForm() {
-  const router = useRouter();
   const params = useSearchParams();
+  // Only allow redirects to pages inside our own site.
   const redirectParam = params.get("redirect");
   const redirect =
     redirectParam &&
@@ -123,54 +116,29 @@ function LoginForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     const next = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       next.email = "Please enter a valid email address.";
-    }
     if (!form.password) next.password = "Please enter your password.";
     setErrors(next);
     if (Object.keys(next).length) return;
 
     setLoading(true);
-    try {
-      const { error } = await authClient.signIn.email({
-        email: form.email.trim(),
-        password: form.password,
-      });
-
-      if (error) {
-        const message =
-          error.status === 401 || /invalid/i.test(error.message || "")
-            ? "Incorrect email or password."
-            : error.message || "Login failed. Please try again.";
-        toast.error(message);
-        setLoading(false);
-        return;
-      }
-
-      clearTokenCache();
-
-      // Ensure session cookie/state is active before redirecting so DashboardShell doesn't bounce back.
-      let sessionReady = false;
-      for (let i = 0; i < 5; i += 1) {
-        const sessionRes = await authClient.getSession();
-        if (sessionRes?.data?.user) {
-          sessionReady = true;
-          break;
-        }
-        await new Promise((r) => setTimeout(r, 150));
-      }
-
-      toast.success("Welcome back!");
-      router.replace(redirect);
-      router.refresh();
-
-      if (!sessionReady) {
-        window.location.replace(redirect);
-      }
-    } catch {
-      toast.error("Login failed. Please try again.");
+    const { error } = await authClient.signIn.email({
+      email: form.email.trim(),
+      password: form.password,
+    });
+    if (error) {
       setLoading(false);
+      const message =
+        error.status === 401 || /invalid/i.test(error.message || "")
+          ? "Incorrect email or password."
+          : error.message || "Login failed. Please try again.";
+      return toast.error(message);
     }
+    clearTokenCache();
+    toast.success("Welcome back!");
+    // Full page redirect: the browser sends the new login cookie and skips Next.js's cached redirect.
+    window.location.assign(redirect);
   }
 
   return (
