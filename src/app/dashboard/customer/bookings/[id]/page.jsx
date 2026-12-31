@@ -152,7 +152,7 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import { ArrowLeft, CreditCard, Flag, Star } from "lucide-react";
 import { api } from "@/lib/api";
@@ -167,7 +167,10 @@ import { formatCurrency, formatDateTime } from "@/lib/utils";
 
 function BookingPage() {
   const { id } = useParams();
+  const router = useRouter();
   const params = useSearchParams();
+  const paymentState = params.get("payment");
+
   const { data: booking, loading, error, reload } = useApi(`/bookings/${id}`);
   const [cancelOpen, setCancelOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -176,7 +179,6 @@ function BookingPage() {
   const [review, setReview] = useState({ rating: 5, comment: "" });
 
   useEffect(() => {
-    const paymentState = params.get("payment");
     if (!paymentState) return;
 
     if (paymentState === "success") {
@@ -188,20 +190,27 @@ function BookingPage() {
     } else if (paymentState === "cancelled") {
       toast("Payment was cancelled. You can try again anytime.");
     }
-  }, [params, reload]);
+
+    router.replace(`/dashboard/customer/bookings/${id}`, { scroll: false });
+  }, [paymentState, id, router, reload]);
 
   if (loading) return <PageLoader label="Loading booking..." />;
   if (error) return <ErrorState message={error} onRetry={reload} />;
+  if (!booking)
+    return <ErrorState message="Booking not found." onRetry={reload} />;
 
   const canPay =
     booking.status === "Completed" && booking.paymentStatus !== "Paid";
+  const transactions = Array.isArray(booking.transactions)
+    ? booking.transactions
+    : [];
 
   async function run(action, success) {
     setBusy(true);
     try {
       await action();
       toast.success(success);
-      reload();
+      await reload();
       return true;
     } catch (err) {
       toast.error(err?.message || "Something went wrong.");
@@ -253,6 +262,7 @@ function BookingPage() {
                     finish this booking.
                   </p>
                   <button
+                    type="button"
                     className="btn-accent w-full py-3"
                     onClick={pay}
                     disabled={busy}
@@ -273,16 +283,20 @@ function BookingPage() {
               )}
               {booking.status === "Pending" && (
                 <button
+                  type="button"
                   className="btn-danger w-full"
                   onClick={() => setCancelOpen(true)}
+                  disabled={busy}
                 >
                   Cancel request
                 </button>
               )}
               {!["Cancelled", "Rejected"].includes(booking.status) && (
                 <button
+                  type="button"
                   className="btn-outline w-full"
                   onClick={() => setReportOpen(true)}
+                  disabled={busy}
                 >
                   <Flag className="h-4 w-4" /> Report an issue
                 </button>
@@ -290,11 +304,11 @@ function BookingPage() {
             </div>
           </section>
 
-          {booking.transactions.length > 0 && (
+          {transactions.length > 0 && (
             <section className="card p-5">
               <h2 className="text-base font-bold">Payment information</h2>
               <ul className="mt-3 space-y-3 text-sm">
-                {booking.transactions.map((t) => (
+                {transactions.map((t) => (
                   <li key={t._id} className="rounded-lg border border-line p-3">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs">
@@ -339,16 +353,18 @@ function BookingPage() {
               ) : (
                 <form
                   className="mt-3 space-y-3"
-                  onSubmit={(e) => {
+                  onSubmit={async (e) => {
                     e.preventDefault();
-                    run(
+                    const ok = await run(
                       () =>
                         api.post("/reviews", {
                           bookingId: booking._id,
-                          ...review,
+                          rating: review.rating,
+                          comment: review.comment.trim(),
                         }),
                       "Thank you for your review!",
                     );
+                    if (ok) setReview({ rating: 5, comment: "" });
                   }}
                 >
                   <div>
@@ -360,7 +376,10 @@ function BookingPage() {
                       className="input"
                       value={review.rating}
                       onChange={(e) =>
-                        setReview({ ...review, rating: Number(e.target.value) })
+                        setReview((prev) => ({
+                          ...prev,
+                          rating: Number(e.target.value),
+                        }))
                       }
                     >
                       {[5, 4, 3, 2, 1].map((n) => (
@@ -381,12 +400,19 @@ function BookingPage() {
                       maxLength={600}
                       value={review.comment}
                       onChange={(e) =>
-                        setReview({ ...review, comment: e.target.value })
+                        setReview((prev) => ({
+                          ...prev,
+                          comment: e.target.value,
+                        }))
                       }
                       placeholder="How was the food and service?"
                     />
                   </div>
-                  <button className="btn-primary w-full" disabled={busy}>
+                  <button
+                    type="submit"
+                    className="btn-primary w-full"
+                    disabled={busy}
+                  >
                     Submit review
                   </button>
                 </form>
@@ -426,7 +452,10 @@ function BookingPage() {
             e.preventDefault();
             if (
               await run(
-                () => api.post(`/bookings/${booking._id}/report`, { reason }),
+                () =>
+                  api.post(`/bookings/${booking._id}/report`, {
+                    reason: reason.trim(),
+                  }),
                 "Issue reported.",
               )
             ) {
@@ -459,7 +488,7 @@ function BookingPage() {
             >
               Close
             </button>
-            <button className="btn-primary" disabled={busy}>
+            <button type="submit" className="btn-primary" disabled={busy}>
               Send report
             </button>
           </div>
