@@ -1,36 +1,64 @@
-# CaterPro - Client
+# CaterPro Client
 
-Next.js 15 (App Router) front end for **CaterPro**. Customers explore fixed-price catering packages, book events and
-pay after the service. Catering managers and admins have their own dashboards.
+**CaterPro** is a modern catering service management platform that connects customers with professional catering businesses. Customers can explore catering packages, discover suitable menus, book catering services for their events, track booking progress, and complete online payments. Catering managers can manage their packages, handle booking requests, and monitor their business activities, while administrators oversee the entire platform.
 
-- **Live URL:** https://your-client.vercel.app  *(replace after deployment)*
-- **Server repository:** add your server repo link here
+The application is built with the Next.js App Router and Better Auth. It communicates with a separately running CaterPro Express.js API for application data, while MongoDB is used by Better Auth for authentication and user session data.
 
-## Key features
-- Responsive navbar and footer, "menu card" visual identity (pine green + turmeric), Framer Motion animations
-- Home page with dynamic featured packages, categories and testimonials
-- Packages page with search, category and price filters, sorting and pagination (done by the backend)
-- Package details with every menu item, booking request form with live estimate
-- BetterAuth (email/password + Google), JWT for API calls, role based dashboards
-- Dashboards with Recharts charts, tables, confirmation dialogs and a notification bell
-- Stripe payment after event completion and the AI chat assistant
+### CaterPro Live Site: [https://caterpro-client-virid.vercel.app/](https://caterpro-client-virid.vercel.app/)
 
-## Folder structure
-```
-src/
-  app/          pages: public, (auth), dashboard/customer|manager|admin, api/auth
-  components/   common, layout, home, packages, dashboard, forms, charts, auth
-  lib/          auth.js (server), auth-client.js, api.js (JWT fetch helper), useApi.js, utils, nav, constants
-  middleware.js sends visitors without a session cookie to /login for private pages
-```
+## Technology Stack
 
-## Setup
-```bash
-cp .env.example .env.local
-npm install
-npm run dev
-```
-All variables are explained in `.env.example`. Never commit `.env.local`.
+### Frontend
 
-## npm packages used
-next, react, react-dom, better-auth, mongodb, framer-motion, lucide-react, react-hot-toast, recharts, tailwindcss, postcss, autoprefixer
+- Next.js 15
+- React 19
+- JavaScript
+- Tailwind CSS
+- Better Auth
+- Framer Motion
+- Recharts
+- Lucide React
+- React Hot Toast
+
+### Backend and data services
+
+- Express.js REST API
+- MongoDB
+- Better Auth MongoDB adapter
+- Better Auth JWT plugin
+- JOSE for JWT verification
+- Stripe Checkout for online payments
+- Google OAuth (optional; requires Google OAuth credentials)
+- Google Gemini API for AI assistance
+
+## Features
+
+1. **Catering Package Discovery** — Browse available catering packages, explore featured services, view package details, and discover catering options for different events.
+
+2. **Package Search and Filtering** — Search catering packages, filter by category, sort available options, and navigate through paginated package results.
+
+3. **Customer Authentication** — Register and sign in using email and password, or use Google sign-in when Google OAuth credentials are configured.
+
+4. **Customer Booking Management** — Select catering packages, submit booking requests, provide event information, and view personal booking details.
+
+5. **Booking Tracking** — Track booking progress through different stages, including confirmation, preparation, in-progress, and completion.
+
+6. **Online Payment Integration** — Complete booking payments through Stripe Checkout and view payment status and transaction history from the customer dashboard.
+
+7. **Customer Dashboard** — Access booking information, payment history, account statistics, notifications, and personal profile settings.
+
+8. **Catering Manager Dashboard** — Manage catering packages, create new packages, edit existing packages, handle booking requests, update event progress, and monitor business payments.
+
+9. **Become a Catering Partner** — Customers can submit applications to become catering managers and manage their own catering services after approval.
+
+10. **Administrator Dashboard** — Manage customers, catering managers, catering packages, categories, booking records, transactions, manager applications, and contact messages.
+
+11. **Profile Management** — View and update personal information and manage catering business profile details according to user roles.
+
+12. **AI-Powered Catering Assistant** — Interact with the CaterPro Assistant for catering-related information, package recommendations, menu suggestions, and booking guidance using Google Gemini.
+
+13. **Notifications and Customer Reviews** — Receive in-app notifications about relevant activities and submit reviews about completed catering services.
+
+14. **Responsive User Interface** — Responsive layouts provide a consistent experience across desktop, tablet, and mobile devices.
+
+15. **Loading and Feedback States** — Includes loading skeletons, empty states, error messages, confirmation dialogs, and toast notifications to improve the user experience.
